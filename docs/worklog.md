@@ -57,3 +57,12 @@
 
 - _SDKMAN_: I wanted to install Eclipse Temurin 25.0.2 so that my local JDK would match the `eclipse-temurin` image I plan to use for the clean-container test. I tried to install it with SDKMAN (exact versions, no sudo), but the installer needs Bash 4 and macOS ships Bash 3.2. Kept the installed Oracle OpenJDK 25.0.2 instead: both are built from the same OpenJDK 25.0.2 source, so results are the same.
 - _pluginManagement_: first placed the enforcer, Spotless and Checkstyle inside `<pluginManagement>`, where plugins are only configured and never run. After getting the build errors and researching the solution, I moved them to `<plugins>`.
+
+## 2026-11-30: Pinned snapshot
+
+- Cloned `python/peps` (https://github.com/python/peps) with `JGit` via `PepRepositoryFetcher`.
+- Chose the newest commit on the `main` branch as the snapshot using following command:
+  `git -C data/peps log -1 --format='%H%n%cI%n%s' origin/main`. Got hash: `d929e607cdfded60672595f809b2ad377ab9ee26`.
+  (2026-11-30T22:02:00+02:00
+  PEP 809: Withdrawn (#5249))
+- Hardcoded the hash into `PepRepositoryFetcher` as `PINNED_COMMIT_HASH`. All reads and history will stop at this commit, so the analysis will be reproducible and not affected by future changes to the `python/peps` repository.
