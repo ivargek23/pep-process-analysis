@@ -66,3 +66,35 @@
   (2026-11-30T22:02:00+02:00
   PEP 809: Withdrawn (#5249))
 - Hardcoded the hash into `PepRepositoryFetcher` as `PINNED_COMMIT_HASH`. All reads and history will stop at this commit, so the analysis will be reproducible and not affected by future changes to the `python/peps` repository.
+
+## 2026-12-01: Reading at the pinned commit
+
+- Added `getPinnedCommit`: resolves `PINNED_COMMIT_HASH` in the clone with JGit's `RevWalk`. If the commit is missing, the program stops instead of computing numbers from nothing.
+- Added `readPepFiles`: walks the file tree of the pinned commit with JGit's `TreeWalk` and reads every `peps/pep-NNNN.rst` / `.txt` file from Git's history, not from the working tree (equivalent of `git show <commit>:<path>`). Result: **748 PEP files**, which matches the "about 750 proposals" in the assignment. Files are kept in a `TreeMap`, so every run processes them in the same order.
+- History is read only from the pinned commit backwards: `git.log().add(commit)` (equivalent of `git log <commit>`), never plain `git.log()`.
+- Added Javadoc comments for `PepRepositoryFetcher` and its public methods after Checkstyle reported `MissingJavadocType` / `MissingJavadocMethod`; `./mvnw verify` → BUILD SUCCESS.
+- Committed and pushed: `git commit -m "Clone python/peps and read PEP files at the pinned commit"`.
+- Started Part 1: read PEP 1 at the pinned commit and drafted a first stakeholder diagram in draw.io.
+
+### Mistakes
+
+- _`.gitignore` overwritten_: IntelliJ's new-project wizard had replaced my `.gitignore` with its default template, which did not contain `/data/` and `/output/`. As a result `git add .` committed `data/peps` as an embedded repository pointer (`mode 160000`). Restored my `.gitignore`, removed the tracked paths with `git rm -r --cached data/peps .idea`, checked with `git check-ignore -v data/peps`, and pushed the fix.
+
+## 2026-12-04: Stakeholder map
+
+- Reworked the stakeholder diagram in draw.io into seven steps (idea, write draft, submit PR, editor review, discuss, decide, implement), each with the role that acts and what it does, based on PEP 1 sections "Start with an idea for Python", "Finding a sponsor", "Submitting a PEP", "Discussing a PEP" and "PEP Review & Resolution".
+- Added the sponsor box with the five groups allowed to sponsor, the Typing Council, and the "holders of authority" band (core team elects the Steering Council, which can appoint PEP-Delegates).
+
+## 2026-12-05: Part 1 report
+
+- Finished the stakeholder map (`docs/images/stakeholders.drawio.svg`).
+- Redrew the PEP workflow diagram from PEP 1 (`docs/images/statuses.drawio.svg`): same statuses and transitions, with labels, colours and Active on a separate track, because the original was hard to read.
+- Read PEP 13 at the pinned commit for the Steering Council election, its powers and the core team's role.
+- Wrote Part 1 of `docs/report.md`: stakeholder table, answers to the six questions from the assignment, and a table with the meaning of all nine statuses. Every claim is cited with a link to PEP 1 or PEP 13 at the pinned commit.
+- Checked the text against the PEP 1 source and corrected: the PEP editors check structure, formatting and soundness, not the chance of acceptance; a core team member _offers_ to serve as PEP-Delegate and the Steering Council approves; the five groups can only _sponsor_, while anyone can be the champion; the Packaging Council has no role in deciding PEPs.
+- Added every link used in the report to `docs/links.md` with its access date.
+- Used an AI assistant (Claude) to review drafts; every statement was checked against the PEP 1 and PEP 13 text at the pinned commit.
+
+### Mistakes
+
+- _Unsupported claims_: when I started drafting the report, I wrongly said the sponsor moderates the discussion and that a sponsor needs knowledge of the Python ecosystem. Neither is in PEP 1, so I replaced them with what PEP 1 says (the sponsor guides the author through the logistics, "somewhat acting like a mentor", and can advise on the discussion venue).

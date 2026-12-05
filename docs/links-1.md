@@ -1,0 +1,120 @@
+# Links
+
+Every external source used in this project, with access date and purpose. All PEP links point to the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26`.
+
+## Assignment data and tooling
+
+- [python/peps repository](https://github.com/python/peps)
+  - accessed 2026-11-30
+  - Repository under study; cloned by `PepRepositoryFetcher`, snapshot pinned at `d929e60`
+- [Pinned commit d929e60](https://github.com/python/peps/commit/d929e607cdfded60672595f809b2ad377ab9ee26)
+  - accessed 2026-11-30
+  - The one commit the whole analysis reads
+- [MVN Repository](https://mvnrepository.com/)
+  - accessed 2026-11-29
+  - Exact versions of Maven plugins and dependencies, and their known vulnerabilities
+- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
+  - accessed 2026-11-29
+  - Code style enforced by google-java-format and Checkstyle
+
+## Part 1: Stakeholder map
+
+- [PEP 1: PEP Purpose and Guidelines](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst)
+  - accessed 2026-12-01
+  - Roles, workflow and statuses (whole document)
+- [PEP 13: Python Language Governance](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst)
+  - accessed 2026-12-05
+  - Steering Council, core team, where authority comes from (whole document)
+- [PEP 1, "What is a PEP?"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L11-L18)
+  - accessed 2026-12-05
+  - Part 1, "Part 1: Stakeholder map"
+- [PEP 1, "Start with an idea for Python"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Each%20PEP%20must,around%20the%20idea.)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "Finding a sponsor"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20sponsor's%20job,of%20the%20header.)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "PEP editors"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEP%20Editors,and%20pull%20requests.)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEP%20Review%20&%20Resolution,review%20and%20resolution.)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "Finding a Sponsor"](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Members%20of%20the%20Typing%20Council%20(PEP%20729)>)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "Finding a Sponsor"](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Members%20of%20the%20Packaging%20Council%20(PEP%20772)>)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 13, "Prerogatives"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst#:~:text=Prerogatives,the%20steering%20council.)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=If%20no%20volunteer,one%20is%20available.)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=A-,n%20individual%20offering%20to,revert%20to%20Draft%20status.,-When)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders"
+- [PEP 1, "Discussing a PEP"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=thread.-,PEP%20authors%20are%20responsible,use%20their%20discretion%20here.,-Once)
+  - accessed 2026-12-05
+  - Part 1, "Stakeholders; Where discussion happens and who takes part"
+- [PEP 1, "Finding a Sponsor"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=sponsor-,Following%20the%20above%20initial,sponsor%20for%20the%20PEP.,-People)
+  - accessed 2026-12-05
+  - Part 1, "Who can propose a change"
+- [PEP 1, "Start with an idea for Python"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Each%20PEP%20must,about%20the%20proposal.)
+  - accessed 2026-12-05
+  - Part 1, "Who sponsors or champions a proposal; Where discussion happens and who takes part"
+- [PEP 1, "Finding a Sponsor"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=are:-,Members%20of%20the%20Python,Steering%20or%20Packaging%20Councils,-The)
+  - accessed 2026-12-05
+  - Part 1, "Who sponsors or champions a proposal"
+- [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Once%20the%20authors,Council%20issue%20tracker.)
+  - accessed 2026-12-05
+  - Part 1, "Who accepts or rejects, and where that authority comes from"
+- [PEP 13, "Powers"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst?plain=1#L67-L80)
+  - accessed 2026-12-05
+  - Part 1, "Who accepts or rejects, and where that authority comes from"
+- [PEP 1, "Python's BDFL"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L95-L103)
+  - accessed 2026-12-05
+  - Part 1, "Who accepts or rejects, and where that authority comes from"
+- [PEP 13, "Electing the Council"](https://peps.python.org/pep-0013/#:~:text=public.-,Electing%20the%20council,be%20chosen%20at%20random.,-Each)
+  - accessed 2026-12-05
+  - Part 1, "Who accepts or rejects, and where that authority comes from"
+- [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L346-L351)
+  - accessed 2026-12-05
+  - Part 1, "Who accepts or rejects, and where that authority comes from; Where discussion happens and who takes part; Who implements accepted changes"
+- [PEP 1, "Submitting a PEP"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=time.-,Standards%20Track%20PEPs%20consist,the%20test%20of%20implementation.,-Discussing)
+  - accessed 2026-12-05
+  - Part 1, "Who implements accepted changes"
+- [PEP 13, "Role"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst#:~:text=immediately.-,The%20core%20team,by%20the%20steering%20council.,-Note)
+  - accessed 2026-12-05
+  - Part 1, "Who implements accepted changes"
+- [PEP 1, "PEP Audience"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20typical%20primary,across%20multiple%20projects.)
+  - accessed 2026-12-05
+  - Part 1, "Who is affected without a formal role"
+- [PEP workflow diagram in PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20possible%20paths%20of%20the%20status%20of%20PEPs%20are%20as%20follows:)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEPs-,Draft%20PEPs%20are%20freely,or%20GitHub%20pull%20request.,-PEP)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=For%20a%20PEP,module%20acceptance%20criteria.)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Once%20a%20PEP,changed%20to%20%22Final%22.)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=A%20PEP%20can%20also%20be%20%22Rejected%22.%20Perhaps%20after%20all%20is%20said%20and%20done%20it%20was%20not%20a%20good%20idea.)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=It%20is%20still,a%20better%20alternative.)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=A%20PEP%20can,to%20draft%20status.)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEPs%20can%20also,replace%20version%201.)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
+- [PEP 1](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Some%20Informational%20and,1%20(this%20PEP).>)
+  - accessed 2026-12-05
+  - Part 1, "Lifecycle"
