@@ -4,7 +4,7 @@
 
 - Created the empty GitHub repository for the project: `pep-process-analysis`
 - Cloned the repository to my local machine: `git clone https://github.com/ivargek23/pep-process-analysis.git`
-- Added `LICENSE`: MIT License via Github's "Add a license" feature, using the default template provided by GitHub.
+- Added `LICENSE`: MIT License via GitHub's "Add a license" feature, using the default template provided by GitHub.
 - Pulled the latest changes from the remote repository: `git pull origin main`
 - Added `.gitattributes` file with following content to enforce LF line endings across different operating systems:
   `* text=auto eol=lf`
@@ -51,7 +51,7 @@
 
 - _No Spring Boot_: the analysis is a command-line program; a framework would only add dependencies to pin and explain.
 - _JGit instead of calling `git`_: the assignment suggests to avoid external programs wherever possible, and the reviewer's container contains only the listed toolchain.
-- _commons-codec override_: JGit brings commons-codec 1.22.1, flagged by VE-2026-119078 and CVE-2026-124077. The project does not use the affected `Blake3` class, so it was not affected, but I pinned 1.23.0 in `<dependencyManagement>` to clear the warnings. Checked with `./mvnw dependency:tree`.
+- _commons-codec override_: JGit brings commons-codec 1.22.1, flagged by CVE-2026-119078 and CVE-2026-124077. The project does not use the affected `Blake3` class, so it was not affected, but I pinned 1.23.0 in `<dependencyManagement>` to clear the warnings. Checked with `./mvnw dependency:tree`.
 
 ### Mistakes
 
@@ -66,6 +66,14 @@
   (2026-11-30T22:02:00+02:00
   PEP 809: Withdrawn (#5249))
 - Hardcoded the hash into `PepRepositoryFetcher` as `PINNED_COMMIT_HASH`. All reads and history will stop at this commit, so the analysis will be reproducible and not affected by future changes to the `python/peps` repository.
+- The clone goes to `data/peps` (path relative to the repository root, gitignored via `/data/`). If `data/peps/.git` already exists, the clone is only opened, so later runs do not download it again.
+- Logging: JGit logs through SLF4J, so I added `slf4j-simple 2.0.18` (same version as JGit's `slf4j-api`) and use an SLF4J logger in my code too. This removed the "No SLF4J providers were found" warning.
+
+### Mistakes
+
+- _Absolute path_: the first version of `PepRepositoryFetcher` cloned into an absolute path on my Mac inside `src/main/java/`. That path does not exist on the reviewer's machine and is not gitignored. Changed it to `Path.of("data", "peps")`.
+- _Reversed condition_: the check was the wrong way round (it tried to open the clone when it did not exist), which failed with `RepositoryNotFoundException`. Fixed by checking for `data/peps/.git`, and removed the leftover empty folder with `rm -rf data`.
+- _slf4j-simple in the wrong place_: I first added it inside the Checkstyle plugin's `<dependencies>`, where only Checkstyle can see it. Moved it to the project's `<dependencies>`; checked with `./mvnw dependency:tree`.
 
 ## 2026-12-01: Reading at the pinned commit
 
@@ -101,32 +109,44 @@
 
 ## 2026-12-06
 
+### Part 1: fixing links
+
+- Re-read the cited passages in `pep-0001.rst` and `pep-0013.rst` at the pinned commit and checked their line numbers. Four claims pointed to `#L346-L351`, which only supports the PEP-Delegate claim. Changed the others: Typing Council recommendation to `#L352-L355`, announcement of the decision in the PEPs category to `#L412-L414`, implementation and status Final to `#L416-L418`.
+- Replaced the link to `peps.python.org` for "Electing the Council" with a permalink to the pinned commit (`pep-0013.rst?plain=1#L98-L132`), because the assignment requires permalinks for files of the studied repository.
+- Updated `docs/links.md` for each changed link.
+
 ### Part 2: parsing the PEP headers
 
 **Goal:** turn the header of every PEP into a record and log every cleaning decision with a count.
 
 **Design decisions**
 
-- Parsing is split in two steps:
-  1. `PepHeaderParser` turns the header text into raw key/value pairs where key is the header name and value is the raw text of the header.
-  2. `PepMapper` interprets them and builds the `Pep` record. Reason: the raw split cannot fail on bad data, and all cleaning decisions (and their counts) live in one place.
-
+- Parsing is split in steps:
+  1. `PepHeaderParser` turns the header text into raw key/value pairs where key is the header name and value is the raw text of the header. The header ends at the first blank line, and an indented line continues the previous field.
+  2. `FieldParsers` converts single raw values (dates, `Resolution`, authors).
+  3. `PepMapper` interprets the fields and builds the `Pep` record. Reason: the raw split cannot fail on bad data, and all cleaning decisions (and their counts) live in one place.
 - Optional header fields are `Optional` in the record. A missing optional header is not a defect (PEP 1 lists which headers are optional).
 - `Resolution` keeps both the link and the date (`record Resolution(Optional<LocalDate> date, String url)`) because the header has two shapes: a date with a link, or a link only.
 - The "missing `Resolution`" rule is split into decided and undecided PEPs, because only decided Standards Track PEPs are expected to have it.
+- Authors: only names are kept, email addresses are dropped by the parser. The header is split at commas except before "Jr." or "Sr.", and a trailing comma is ignored.
+- Name variants: grouped all names by surname and read every group with more than one name. Merged two pairs with an explicit alias map in `AuthorNames` and counted each merge in the log; the other seven groups are different people. Limit: this finds only variants that share a surname.
 - Cleaning decisions are collected in a `CleaningLog` (rule to affected PEP numbers) and written to `output/cleaning.csv`, so report numbers come from code.
+- Outcomes are computed for Standards Track only: 451 decided PEPs, 335 accepted in some form and 116 rejected (25.7 %); the 55 withdrawn are counted separately.
 
-**Commands for running the analysis**
+**Commands**
 
 - Run `hr.algebra.Main` from IntelliJ and read the console output.
-- `./mvnw verify` (Spotless, Checkstyle, tests).
+- `./mvnw spotless:apply` then `./mvnw verify` (Spotless, Checkstyle, tests).
+- Spot-check of PEP 248 and 249 (run in `data/peps`): `git log --follow --format='%h %ad %s' --date=short -- peps/pep-0248.rst | tail -1` (same for `pep-0249.rst`).
 
-**Result (pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26`)**
+**Results (pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26`)**
 
 - 748 files read, 747 PEPs parsed, 1 excluded (PEP 401, joke status).
 - `Created`: 0 records with a missing or malformed date.
-- `Resolution`: 131 undecided without header (expected), 227 decided without header,
-  167 link without a date, 0 unrecognised format.
+- `Resolution`: 131 undecided without header (expected), 227 decided without header, 167 link without a date, 0 unrecognised format.
+- 371 distinct author names; 202 of them wrote exactly one PEP; the ten most frequent authors hold 309 of 1167 author slots.
+- New authors per year: 12.3 on average in 2012 to 2018, 19.6 in 2019 to 2025.
+- Spot-check: PEP 248 and 249 have `Created` 1996-05-08 and 1999-04-12, but both files were first committed on 2001-03-29 in one commit. So `Created` can be years earlier than the file's history.
 
 **Mistakes and fixes**
 
@@ -134,9 +154,15 @@
 - The `Resolution` rule counted all types, not only Standards Track. It showed up because PEP 3002 (a Process PEP) was in the examples and the total was larger than the number of Standards Track PEPs. Fixed by gating it on the type.
 - A duplicate copy of the rule stayed in the code after the first fix, so numbers were logged twice (counts added up to 844 for 747 records, examples repeated). Removed the duplicate.
 - `resolution` was declared inside the `if` block and was out of scope when building the record. Moved the parsing before the `if`.
+- The first author count printed 0: the `Pep` record still received `List.of()` as authors, the parsed authors were never passed in. Fixed in `PepMapper`.
+- `./mvnw verify` failed on Spotless (formatting) and then on Checkstyle (star imports, missing Javadoc on public types and methods). Fixed with `./mvnw spotless:apply`, explicit imports and Javadoc.
+- Two copies of the documentation files (`links-1.md`, `worklog-1.md`) appeared in `docs/`. I removed them with `git rm` in the same paste as the `diff`, so I did not read the diff first, and the removal also deleted worklog lines that only existed in the old copy. Restored the lines from the old version in Git history.
 
-**Finding**
+**Findings**
 
-- Only a small part of the decided Standards Track PEPs have a dated `Resolution`, so anything computed from that header covers a small and mostly recent subset.
+- Only a small part of the decided Standards Track PEPs have a dated `Resolution`, so anything computed from that header covers a small and mostly recent subset. Time to decision needs another source (Git history).
+- The `Created` header is hand-written and can differ from the date the PEP entered the repository.
 
-**TODO**: print the exact counts and use them in the report.
+### Checking the assignment
+
+- Re-read the assignment against the repository. Still open: time to decision, evidence for the date the process changed, Git history quirks, counts for the author-format rules, the rest of the spot-check, Part 3, Part 4, the README, a command to run the whole analysis from the command line, and the clean-container test on Linux.

@@ -78,12 +78,21 @@ All PEP links point to the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee
 - [PEP 1, "Python's BDFL"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L95-L103)
   - accessed 2026-12-05
   - Part 1, "Who accepts or rejects, and where that authority comes from"
-- [PEP 13, "Electing the Council"](https://peps.python.org/pep-0013/#:~:text=public.-,Electing%20the%20council,be%20chosen%20at%20random.,-Each)
+- [PEP 13, "Electing the Council"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst?plain=1#L98-L132)
+  - accessed 2026-12-06
+  - Part 1, "Who accepts or rejects, and where that authority comes from" (election of the council, new council after each feature release)
+- [PEP 1, "PEP Review & Resolution" (PEP-Delegate)](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L346-L351)
   - accessed 2026-12-05
-  - Part 1, "Who accepts or rejects, and where that authority comes from"
-- [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L346-L351)
-  - accessed 2026-12-05
-  - Part 1, "Who accepts or rejects, and where that authority comes from; Where discussion happens and who takes part; Who implements accepted changes"
+  - Part 1, "Who accepts or rejects, and where that authority comes from" (final authority, a core developer offering to serve as PEP-Delegate)
+- [PEP 1, "PEP Review & Resolution" (Typing Council)](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L352-L355)
+  - accessed 2026-12-06
+  - Part 1, "Who accepts or rejects, and where that authority comes from" (Typing Council recommendation)
+- [PEP 1, "PEP Review & Resolution" (announcement of the decision)](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L412-L414)
+  - accessed 2026-12-06
+  - Part 1, "Where discussion happens and who takes part" (resolution is posted to the PEPs category)
+- [PEP 1, "PEP Review & Resolution" (implementation and Final)](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L416-L418)
+  - accessed 2026-12-06
+  - Part 1, "Who implements accepted changes"
 - [PEP 1, "Submitting a PEP"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=time.-,Standards%20Track%20PEPs%20consist,the%20test%20of%20implementation.,-Discussing)
   - accessed 2026-12-05
   - Part 1, "Who implements accepted changes"
@@ -120,3 +129,27 @@ All PEP links point to the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee
 - [PEP 1](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Some%20Informational%20and,1%20(this%20PEP).>)
   - accessed 2026-12-05
   - Part 1, "Lifecycle"
+
+## Part 2: The process in data
+
+- [PEP 1, "PEP Header Preamble"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L620-L646)
+  - accessed 2026-12-06
+  - Which headers are required and which are optional; basis of the cleaning rules
+- [PEP 401](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0401.rst?plain=1)
+  - accessed 2026-12-06
+  - Excluded record (status not among the nine in PEP 1); spot-check
+- [PEP 248](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0248.rst?plain=1)
+  - accessed 2026-12-06
+  - Spot-check: `Created` date earlier than the first commit of the file
+- [PEP 249](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0249.rst?plain=1)
+  - accessed 2026-12-06
+  - Spot-check: `Created` date earlier than the first commit of the file
+- [PEP 728](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0728.rst?plain=1)
+  - accessed 2026-12-06
+  - Spot-check: `Resolution` header with a date and a link
+- [PEP 825](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0825.rst?plain=1)
+  - accessed 2026-12-06
+  - Spot-check: `Resolution` header with a link only
+- [PEP 811](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0811.rst?plain=1)
+  - accessed 2026-12-06
+  - Spot-check: author name written in two forms

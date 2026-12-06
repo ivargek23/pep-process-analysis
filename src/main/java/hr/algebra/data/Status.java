@@ -1,6 +1,8 @@
 package hr.algebra.data;
 
 import java.util.Arrays;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 /** The nine PEP statuses defined in PEP 1. */
@@ -15,19 +17,39 @@ public enum Status {
   FINAL,
   SUPERSEDED;
 
+  private static final Map<String, Status> ALIASES =
+      Map.of(
+          "acepted",
+          ACCEPTED,
+          "draught",
+          DRAFT,
+          "withdrawal",
+          WITHDRAWN,
+          "postponed",
+          DEFERRED,
+          "approved",
+          ACCEPTED,
+          "finished",
+          FINAL,
+          "complete",
+          FINAL,
+          "replaced",
+          SUPERSEDED);
+
   /**
    * Parses a status header value, ignoring case.
    *
-   * @param rawText value of the Status header, may be null
+   * @param raw value of the Status header, may be null
    * @return the status, or empty if it is not one of the nine
    */
-  public static Optional<Status> fromString(String rawText) {
-    if (rawText == null) {
+  public static Optional<Status> fromString(String raw) {
+    if (raw == null) {
       return Optional.empty();
     }
-
-    return Arrays.stream(Status.values())
-        .filter(status -> status.name().equalsIgnoreCase(rawText.strip()))
-        .findFirst();
+    String key = raw.strip();
+    return Arrays.stream(values())
+        .filter(status -> status.name().equalsIgnoreCase(key))
+        .findFirst()
+        .or(() -> Optional.ofNullable(ALIASES.get(key.toLowerCase(Locale.ROOT))));
   }
 }
