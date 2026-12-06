@@ -166,3 +166,33 @@
 ### Checking the assignment
 
 - Re-read the assignment against the repository. Still open: time to decision, evidence for the date the process changed, Git history quirks, counts for the author-format rules, the rest of the spot-check, Part 3, Part 4, the README, a command to run the whole analysis from the command line, and the clean-container test on Linux.
+
+### Part 2: time to decision from the Git history
+
+- `Resolution` dates cover too few PEPs, so I read the history of the `Status` header instead. `PepHistory` walks the commits from the pinned commit backwards with JGit (`RevWalk`, topological order, reversed) and records every commit where a PEP's `Status` value changes. Only the pinned commit is marked as start, so nothing newer is read.
+- `DecisionTimes` takes, for each Standards Track PEP, the time from its first commit to the first commit that sets the deciding status. Result: 1865 status changes in total.
+- Split the results at 2019-01-01 (start of the Steering Council model, see PEP 8016 and PEP 13) and printed the median per outcome for both periods.
+- Printed the five largest single-commit status changes to look for bulk edits. Found `f866e774` (2026-06-15, "Mark various accepted PEPs as Final"), which changed 11 PEPs at once, including PEP 701 (checked with `git log -S"Status: Final" -- peps/pep-0701.rst` in `data/peps`).
+- Old spellings in the history ("acepted", "draught", "postponed", ...) are read through an alias map in `Status` (12 changes); 22 values are still outside the nine statuses (Incomplete 20, one empty, one "April Fool!").
+
+**Mistakes and fixes**
+
+- I first counted Superseded PEPs as accepted. PEP 431 was Withdrawn and only later Superseded, so it was counted wrong. `outcomeOf` now takes the last deciding status from the history. Accepted went from 335 to 326, rejected from 116 to 118, withdrawn from 55 to 56; 6 Superseded PEPs have no deciding status in the history and get no outcome.
+- `LOGGER.info` did not compile when a `collect(...)` call was passed directly (wrong overload, "Required type: Throwable"). Fixed by storing the result in a typed variable first.
+- The rejection rates before and after 2019 and the participation percentages were first calculated by hand. Added log lines so every percentage in the report is printed by the code.
+
+### Running from the terminal and on Linux
+
+- Added `exec-maven-plugin` 3.8.0 so the analysis runs with `./mvnw -q compile exec:exec`; changed `main()` to `main(String[] args)`.
+- Wrote the README: findings, pinned commit, toolchain, how to run, quality checks, structure.
+- Clean container test: `docker run --rm -v "$(pwd)":/w -w /w eclipse-temurin:25-jdk bash -c "apt-get update -qq && apt-get install -y -qq git > /dev/null && git --version && ./mvnw -q compile exec:exec"`. The first try failed because the image has no git. The output was identical to the macOS run.
+- Split `Main` into one method per analysis step and added `countBy` and `rate` helpers to remove duplicated code; checked that the output did not change.
+
+### Parts 3 and 4
+
+- Chose PEP 701 (f-strings, released in Python 3.12). Followed it from the PEP header (Created, Resolution, Discussions-To) to the Discourse thread, the Steering Council decision post, the CPython implementation and the 3.12 "What's New" page.
+- Mistake: I first linked cpython PR #104004, which turned out to be the implementation of PEP 702. Replaced it with PR #102855 ("Initial implementation of PEP 701") and the tracking issue gh-102856, after opening both.
+- A review pointed out that the first public proposal came before the PEP. Found the python-dev thread "f-strings in the grammar" (20-Sep-2021) and the 2022 Language Summit writeup, both by the main author, and added them as separate stages.
+- Part 4: fixed an arithmetic error (589 - 500 is 89, not 83; the 6 Superseded PEPs without outcome were missing), marked the sponsor/editor filtering idea as a hypothesis, and stated that the data measures total time to decision, not the length of each stage.
+- Added a "Formal role?" column to the stakeholder table so participants and affected groups are separated in one place.
+- Checked that every link in the report is in `docs/links.md`.
