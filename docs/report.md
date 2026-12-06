@@ -92,6 +92,41 @@ Groups affected by the outcome without a formal role:
 
 ## Part 2: The process in data
 
+### Data parsing and cleaning
+
+I read all **748** PEP files at the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26`
+and parsed the RFC 2822 style header of each one (the header rules are in PEP 1).
+747 records were kept and 1 was excluded. Every count below is produced by the code
+(`output/cleaning.csv`).
+
+| Rule                                                                             | Records affected | Examples                                                                                                          |
+| -------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Status not among the 9 statuses in PEP 1: excluded                               | 1                | [PEP 401](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0401.rst?plain=1) |
+| Type not among the 3 types in PEP 1: excluded                                    | 0                | none                                                                                                              |
+| `Created` header missing                                                         | 0                | none                                                                                                              |
+| `Created` not in dd-mmm-yyyy format                                              | 0                | none                                                                                                              |
+| Undecided Standards Track PEP without `Resolution` header (expected, kept)       | 131              | PEP 809, PEP 558                                                                                                  |
+| Decided Standards Track PEP without `Resolution` header (kept, no decision link) | 227              | PEP 205, PEP 284                                                                                                  |
+| `Resolution` is a link without a date (kept, no decision date)                   | 167              | PEP 825, PEP 639                                                                                                  |
+| `Resolution` header in an unrecognised format                                    | 0                | none                                                                                                              |
+
+Decisions behind the table:
+
+- **PEP 401** has a status outside the nine defined in PEP 1, so I excluded it
+  rather than guessing a status.
+- **Missing `Resolution`** is only a defect for decided PEPs. Draft, Withdrawn and
+  Deferred PEPs have no decision, so a missing header there is expected. I count the
+  two cases separately so the expected case does not inflate the problem.
+- **Link-only `Resolution`:** `Resolution` comes in two shapes, a date with a link, or
+  a bare link. The bare link has no decision date, so these PEPs stay in the data but
+  cannot be used for any time-to-decision figure.
+
+**TODO**: number of Standards Track PEPs and of those with a dated `Resolution` (print both from code).
+
+**TODO**: spot-check table (3 to 5 PEPs against the repository).
+
+**TODO**: the number I trust least, and why.
+
 ## Part 3: Trace one change
 
 ## Part 4: Interpretation

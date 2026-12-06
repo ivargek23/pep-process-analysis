@@ -69,7 +69,7 @@
 
 ## 2026-12-01: Reading at the pinned commit
 
-- Added `getPinnedCommit`: resolves `PINNED_COMMIT_HASH` in the clone with JGit's `RevWalk`. If the commit is missing, the program stops instead of computing numbers from nothing.
+- Added `getPinnedCommit` method: resolves `PINNED_COMMIT_HASH` in the clone with JGit's `RevWalk`. If the commit is missing, the program stops instead of computing numbers from nothing.
 - Added `readPepFiles`: walks the file tree of the pinned commit with JGit's `TreeWalk` and reads every `peps/pep-NNNN.rst` / `.txt` file from Git's history, not from the working tree (equivalent of `git show <commit>:<path>`). Result: **748 PEP files**, which matches the "about 750 proposals" in the assignment. Files are kept in a `TreeMap`, so every run processes them in the same order.
 - History is read only from the pinned commit backwards: `git.log().add(commit)` (equivalent of `git log <commit>`), never plain `git.log()`.
 - Added Javadoc comments for `PepRepositoryFetcher` and its public methods after Checkstyle reported `MissingJavadocType` / `MissingJavadocMethod`; `./mvnw verify` → BUILD SUCCESS.
@@ -98,3 +98,45 @@
 ### Mistakes
 
 - _Unsupported claims_: when I started drafting the report, I wrongly said the sponsor moderates the discussion and that a sponsor needs knowledge of the Python ecosystem. Neither is in PEP 1, so I replaced them with what PEP 1 says (the sponsor guides the author through the logistics, "somewhat acting like a mentor", and can advise on the discussion venue).
+
+## 2026-12-06
+
+### Part 2: parsing the PEP headers
+
+**Goal:** turn the header of every PEP into a record and log every cleaning decision with a count.
+
+**Design decisions**
+
+- Parsing is split in two steps:
+  1. `PepHeaderParser` turns the header text into raw key/value pairs where key is the header name and value is the raw text of the header.
+  2. `PepMapper` interprets them and builds the `Pep` record. Reason: the raw split cannot fail on bad data, and all cleaning decisions (and their counts) live in one place.
+
+- Optional header fields are `Optional` in the record. A missing optional header is not a defect (PEP 1 lists which headers are optional).
+- `Resolution` keeps both the link and the date (`record Resolution(Optional<LocalDate> date, String url)`) because the header has two shapes: a date with a link, or a link only.
+- The "missing `Resolution`" rule is split into decided and undecided PEPs, because only decided Standards Track PEPs are expected to have it.
+- Cleaning decisions are collected in a `CleaningLog` (rule to affected PEP numbers) and written to `output/cleaning.csv`, so report numbers come from code.
+
+**Commands for running the analysis**
+
+- Run `hr.algebra.Main` from IntelliJ and read the console output.
+- `./mvnw verify` (Spotless, Checkstyle, tests).
+
+**Result (pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26`)**
+
+- 748 files read, 747 PEPs parsed, 1 excluded (PEP 401, joke status).
+- `Created`: 0 records with a missing or malformed date.
+- `Resolution`: 131 undecided without header (expected), 227 decided without header,
+  167 link without a date, 0 unrecognised format.
+
+**Mistakes and fixes**
+
+- First run excluded 589 PEPs: the `Type` enum did not match "Standards Track" because of the space. Fixed by normalising the value before comparing. Check: parsed count went from 158 to 747.
+- The `Resolution` rule counted all types, not only Standards Track. It showed up because PEP 3002 (a Process PEP) was in the examples and the total was larger than the number of Standards Track PEPs. Fixed by gating it on the type.
+- A duplicate copy of the rule stayed in the code after the first fix, so numbers were logged twice (counts added up to 844 for 747 records, examples repeated). Removed the duplicate.
+- `resolution` was declared inside the `if` block and was out of scope when building the record. Moved the parsing before the `if`.
+
+**Finding**
+
+- Only a small part of the decided Standards Track PEPs have a dated `Resolution`, so anything computed from that header covers a small and mostly recent subset.
+
+**TODO**: print the exact counts and use them in the report.
