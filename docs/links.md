@@ -180,3 +180,9 @@ All PEP links point to the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee
 - [PEP 13: Python Language Governance](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst)
   - accessed 2026-12-06
   - Part 2/4, cited for the 2019 Steering Council governance change (already listed under Part 1, also used here)
+- [python-dev thread, "f-strings in the grammar"](https://mail.python.org/archives/list/python-dev@python.org/thread/54N3MOYVBDSJQZTU6MTCPLUPIFSDN5IS)
+  - accessed 2026-12-06
+  - Part 3, "Initial exploration" stage, 20-Sep-2021
+- [2022 Python Language Summit writeup](https://pyfound.blogspot.com/2022/05/the-2022-python-language-summit-f.html)
+  - accessed 2026-12-06
+  - Part 3, "Language Summit" stage

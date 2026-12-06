@@ -11,17 +11,21 @@ Pinned commit: `d929e607cdfded60672595f809b2ad377ab9ee26`
 
 ![Stakeholders](./images/stakeholders.drawio.svg) [Own diagram]
 
-| Group               | Role (in the process)                                                                                                                                                              | Source                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PEP author/Champion | Writes the PEP, leads the discussion and builds a consensus around his idea. Anyone can be an author                                                                               | [PEP 1, "Start with an idea for Python"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Each%20PEP%20must,around%20the%20idea.)                                                                                                                                                                       |
-| Sponsor             | Guides the author through the logistics of the PEP process (kind of a mentor)                                                                                                      | [PEP 1, "Finding a sponsor"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20sponsor's%20job,of%20the%20header.)                                                                                                                                                                                 |
-| PEP editors         | In charge of administrative and editorial side of the process, e.g. status changes, PEP numbers, etc. They review a submitted draft looking at structure, formatting and soundness | [PEP 1, "PEP editors"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEP%20Editors,and%20pull%20requests.)                                                                                                                                                                                           |
-| Steering Council    | Accepts or rejects the PEP. They are the final authority for approving PEP.                                                                                                        | [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEP%20Review%20&%20Resolution,review%20and%20resolution.)                                                                                                                                                           |
-| Typing Council      | Issues recommendations to the Steering Council on PEPs that are related to the Python type system. Its members can be sponsors of a PEP.                                           | [PEP 1, "Finding a Sponsor"](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Members%20of%20the%20Typing%20Council%20(PEP%20729)>)                                                                                                                                                                    |
-| Packaging Council   | Its members can sponsor PEP. PEP 1 does not assign any role to this council's members in deciding about the PEP.                                                                   | [PEP 1, "Finding a Sponsor"](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Members%20of%20the%20Packaging%20Council%20(PEP%20772)>)                                                                                                                                                                 |
-| Python core team    | They elect the members of the Steering Council. The members of core team can act as sponsors or champions for PEPs. They can also offer to serve as PEP-delegates.                 | [PEP 13, "Prerogatives"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst#:~:text=Prerogatives,the%20steering%20council.), [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=If%20no%20volunteer,one%20is%20available.) |
-| PEP delegates       | Decide on a specific PEP on behalf of the Steering Council, once the Council approves a core developer's offer to serve                                                            | [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=A-,n%20individual%20offering%20to,revert%20to%20Draft%20status.,-When)                                                                                                                                              |
-| Community           | Anyone interested in and knowledgeable about Python can provide feedback on the idea and participate in the PEP's discussion thread.                                               | [PEP 1, "Discussing a PEP"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=thread.-,PEP%20authors%20are%20responsible,use%20their%20discretion%20here.,-Once)                                                                                                                                         |
+| Group               | Formal role? | Role (in the process)                                                                                                                                                              | Source                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PEP author/Champion | Yes          | Writes the PEP, leads the discussion and builds a consensus around his idea. Anyone can be an author                                                                               | [PEP 1, "Start with an idea for Python"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Each%20PEP%20must,around%20the%20idea.)                                                                                                                                                                       |
+| Sponsor             | Yes          | Guides the author through the logistics of the PEP process (kind of a mentor)                                                                                                      | [PEP 1, "Finding a sponsor"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20sponsor's%20job,of%20the%20header.)                                                                                                                                                                                 |
+| PEP editors         | Yes          | In charge of administrative and editorial side of the process, e.g. status changes, PEP numbers, etc. They review a submitted draft looking at structure, formatting and soundness | [PEP 1, "PEP editors"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEP%20Editors,and%20pull%20requests.)                                                                                                                                                                                           |
+| Steering Council    | Yes          | Accepts or rejects the PEP. They are the final authority for approving PEP.                                                                                                        | [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=PEP%20Review%20&%20Resolution,review%20and%20resolution.)                                                                                                                                                           |
+| Typing Council      | Yes          | Issues recommendations to the Steering Council on PEPs that are related to the Python type system. Its members can be sponsors of a PEP.                                           | [PEP 1, "Finding a Sponsor"](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Members%20of%20the%20Typing%20Council%20(PEP%20729)>)                                                                                                                                                                    |
+| Packaging Council   | Yes          | Its members can sponsor PEP. PEP 1 does not assign any role to this council's members in deciding about the PEP.                                                                   | [PEP 1, "Finding a Sponsor"](<https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=Members%20of%20the%20Packaging%20Council%20(PEP%20772)>)                                                                                                                                                                 |
+| Python core team    | Yes          | They elect the members of the Steering Council. The members of core team can act as sponsors or champions for PEPs. They can also offer to serve as PEP-delegates.                 | [PEP 13, "Prerogatives"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst#:~:text=Prerogatives,the%20steering%20council.), [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=If%20no%20volunteer,one%20is%20available.) |
+| PEP delegates       | Yes          | Decide on a specific PEP on behalf of the Steering Council, once the Council approves a core developer's offer to serve                                                            | [PEP 1, "PEP Review & Resolution"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=A-,n%20individual%20offering%20to,revert%20to%20Draft%20status.,-When)                                                                                                                                              |
+| Community           | Yes          | Anyone interested in and knowledgeable about Python can provide feedback on the idea and participate in the PEP's discussion thread.                                               | [PEP 1, "Discussing a PEP"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=thread.-,PEP%20authors%20are%20responsible,use%20their%20discretion%20here.,-Once)                                                                                                                                         |
+| Python users        | No           | Write code against the changed language; have no say in whether a PEP is accepted                                                                                                  | [PEP 1, "PEP Audience"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20typical%20primary,across%20multiple%20projects.)                                                                                                                                                                         |
+| Library & tool maintainers | No    | Build linters, type checkers, IDEs against the changed language; may comment in discussion but hold no decision-making role                                                        | [PEP 1, "PEP Audience"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20typical%20primary,across%20multiple%20projects.)                                                                                                                                                                         |
+| Other Python implementations | No   | Follow the language specification and implement the change in their own codebase; not part of the decision                                                                         | [PEP 1, "PEP Audience"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20typical%20primary,across%20multiple%20projects.)                                                                                                                                                                         |
+| Redistributors      | No           | e.g. Linux distributions, which package new releases; affected by the outcome but play no part in deciding it                                                                      | [PEP 1, "PEP Audience"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20typical%20primary,across%20multiple%20projects.)                                                                                                                                                                         |
 
 ### Who can propose a change
 
@@ -66,8 +70,7 @@ The core team, which has authority over the Python repositories, merges it [PEP 
 
 PEP 1 names its main audience as the core developers, the Steering Council "as well as developers of other implementations of the Python language specification"; other parts of the community may also use the process [PEP 1, "PEP Audience"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst#:~:text=The%20typical%20primary,across%20multiple%20projects.).
 
-Groups affected by the outcome without a formal role:
-
+These four groups are marked "No" in the Stakeholders table above - affected by what a PEP decides, but with no formal part in proposing, discussing, or deciding it:
 - **Python users**: write code against the changed language
 - **Library & tool maintainers**: linters, type checkers, IDEs
 - **Other Python implementations**: follow the language specification and implement the change in their own codebase
@@ -93,10 +96,8 @@ Groups affected by the outcome without a formal role:
 
 ### Data parsing and cleaning
 
-I read all **748** PEP files at the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26`
-and parsed the RFC 2822 style header of each one (which headers are required and which are optional is defined in [PEP 1, "PEP Header Preamble"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L620-L646)).
-747 records were kept and 1 was excluded. Every count below is produced by the code
-(`output/cleaning.csv`).
+I read all **748** PEP files at the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee26` and parsed the RFC 2822 style header of each one (which headers are required and which are optional is defined in [PEP 1, "PEP Header Preamble"](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0001.rst?plain=1#L620-L646)).
+747 records were kept and 1 was excluded. Every count below is produced by the code (`output/cleaning.csv`).
 
 | Rule                                                                             | Records affected | Examples                                                                                                                   |
 | -------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -136,11 +137,17 @@ Of the 747 kept records, 680 `Author` headers use a plain email address and 25 u
 "name at domain" form; both are stripped identically. Two files (PEP 160, PEP 205) have a comma
 before "Jr." that the splitting rule treats as part of the name, not a separator.
 
-Three quirks in the Git history: (1) PEP 248 and 249 both have a `Created` date years before their
+Three quirks in the Git history: 
+
+(1) PEP 248 and 249 both have a `Created` date years before their
 first commit (see spot-check) — I use the first commit, not `Created`, as the start of time to
-decision. (2) A single bulk commit (`f866e774`, 2026-06-15, "Mark various accepted PEPs as Final")
+decision. 
+
+(2) A single bulk commit (`f866e774`, 2026-06-15, "Mark various accepted PEPs as Final")
 changed the status of 11 PEPs at once, so their recorded decision date is a cleanup date, not the
-actual decision date. (3) 12 status values in the history are old spellings or typos (e.g.
+actual decision date. 
+
+(3) 12 status values in the history are old spellings or typos (e.g.
 "acepted", "draught") resolved through an alias map; 22 values fall outside the nine defined
 statuses (Incomplete: 20, one empty value, one "April Fool!") and are kept but not classified.
 
@@ -159,7 +166,8 @@ Rates are computed for Standards Track PEPs only, because Informational and Proc
 become Final or Active without a decision to accept them. Outcomes are read from the Git history
 of each PEP's `Status` header, not the final snapshot, so a PEP that was Withdrawn and later
 Superseded is counted as withdrawn. 500 Standards Track PEPs reached a recorded outcome: 326
-accepted, 118 rejected (a rejection rate of 26.6 %) and 56 withdrawn, reported separately since a
+accepted, 118 rejected (a rejection rate of 26.6 % = 118 / (326 + 118), with withdrawals excluded
+from both the numerator and denominator) and 56 withdrawn, reported separately since a
 withdrawal is the author's decision, not the decision-makers'. 6 Superseded PEPs have no decision
 event in the Git history and are excluded from the outcome counts (see Git history quirks below).
 
@@ -220,13 +228,19 @@ The number I trust least is time to decision. It is measured from a PEP's first 
 
 **PEP 701 — Syntactic formalization of f-strings** (Standards Track, released in Python 3.12).
 
+I decided to trace this PEP because its process is well documented and there was a significant community engagement in the discussions. 
+
 | Stage | What happened | Who | Source |
 | --- | --- | --- | --- |
-| Proposal | PEP 701 created, proposing to lift the restrictions on f-string grammar (nested quotes, backslashes, multi-line expressions) by giving them a proper grammar in the PEG parser | Authors: Pablo Galindo Salgado, Batuhan Taskaya, Lysandros Nikolaou, Marta Gómez Macías (all CPython core developers) | [PEP 701, Created 15-Nov-2022](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0701.rst?plain=1) |
+| Initial exploration | Pablo Galindo proposes moving f-string parsing out of hand-written C code into CPython's formal PEG grammar, on the python-dev mailing list | Pablo Galindo Salgado (CPython core developer) | [python-dev thread "f-strings in the grammar," 20-Sep-2021](https://mail.python.org/archives/list/python-dev@python.org/thread/54N3MOYVBDSJQZTU6MTCPLUPIFSDN5IS) |
+| Language Summit | Same proposal presented to core developers at the 2022 Python Language Summit; well received, feedback sought from IDE maintainers | Pablo Galindo Salgado | [2022 Python Language Summit writeup, 11-May-2022](https://pyfound.blogspot.com/2022/05/the-2022-python-language-summit-f.html) |
+| PEP created | PEP 701 created, formalizing the proposal: lift f-string grammar restrictions (nested quotes, backslashes, multi-line expressions) via the PEG parser | Authors: Pablo Galindo Salgado, Batuhan Taskaya, Lysandros Nikolaou, Marta Gómez Macías (all CPython core developers) | [PEP 701, Created 15-Nov-2022](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0701.rst?plain=1) |
 | Discussion | Public discussion thread in the PEPs category, 100+ replies over several months covering grammar edge cases, tokenizer changes, and backward compatibility for tools that parse f-strings | PEP authors, core developers, third-party tool maintainers (e.g. Black, ruff) | [Discourse thread "PEP 701 – Syntactic formalization of f-strings"](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046) |
 | Decision | Steering Council accepted the PEP | Thomas Wouters, posting on behalf of the Steering Council (Pablo Galindo recused as a PEP author) | [Resolution, 14-Mar-2023](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046/119) |
 | Implementation | Reference implementation merged into CPython: new tokenizer/parser support for the relaxed f-string grammar, tracked in a dedicated issue with a dozen follow-up PRs | Core developers (implementation led by the PEP authors) | [cpython PR #102855, "Initial implementation of PEP 701"](https://github.com/python/cpython/pull/102855), [tracking issue gh-102856](https://github.com/python/cpython/issues/102856) |
 | Release | Shipped in Python 3.12, documented in the "What's New" page | Python release managers / docs team | [What's New in Python 3.12 — PEP 701](https://docs.python.org/3/whatsnew/3.12.html) |
+
+The gap between the first public proposal (September 2021) and the PEP's creation (November 2022) — over a year — shows the PEP document itself is usually the formalization of an idea the community has already seen, not its origin, matching PEP 1's description of starting "with an idea" before any document exists.
 
 This traces the same path as Part 1's stakeholder map: an idea from core developers becomes a PEP,
 is discussed publicly, decided by the Steering Council (the author recusing himself matches the
@@ -235,14 +249,42 @@ status changing from Draft to Accepted to Final exactly as described in the Life
 
 ## Part 4: Interpretation
 
+Comparing documentation against history directly: PEP 1 describes the `Resolution` header as the
+record of how and when a PEP was decided, but only 227 of the circa 451 decided Standards Track PEPs
+carry one (Part 2) — most decisions are not documented the way PEP 1 implies, and the Git history,
+not the header, is the only reliable source for time to decision. PEP 1 also describes becoming
+"Final" as a per-PEP event, completed once that PEP's own reference implementation lands, but a
+single commit on 2026-06-15 marked 11 accepted PEPs Final at once, which looks like an editor's
+batch cleanup rather than 11 independent completions on the same day. The `Created` header, which
+PEP 1 treats as a PEP's birth date, is contradicted by history for PEP 248 and 249, whose `Created`
+dates predate their first commit by years (Part 2 spot-check). PEP 1 also defines the header
+preamble in detail — exact required and optional headers, a fixed `dd-Mon-yyyy` date format, one
+documented shape for `Resolution` — but the parser needed an alias map for 12 old or misspelled
+`Status` values, found two incompatible shapes of `Resolution` (167 PEPs use the undated one), and
+had to special-case two files where a comma before "Jr."/"Sr." breaks the documented comma-separated
+`Author` list (Part 2 cleaning table); the header format is a specification that real submissions
+only approximate. Where the two sources agree: PEP 1
+and PEP 13 name the Steering Council as the final decision-maker, and the data confirms this is not
+nominal — 500 of 589 Standards Track PEPs do reach a recorded outcome, and both the rejection rate
+and time to decision shift in the direction the documented 2019 governance change would predict.
+
 The data in Part 2 confirms the formal process described in Part 1: decisions are concentrated in
 a small group (the Steering Council and PEP-Delegates), and the record shows this is not just
 nominal — most Standards Track PEPs do get resolved, not abandoned. 500 of 589 Standards Track
 PEPs reached a recorded outcome (326 accepted, 118 rejected, 56 withdrawn). A further 6 Superseded
 PEPs have no outcome recorded in the Git history (see Part 2) and are excluded, leaving 83 still
-Draft (51) or Deferred (32); a 26.6 % rejection rate among decided PEPs suggests the editor/sponsor
-gate described in Part 1 (finding a sponsor, editor review before a submission is even considered) filters out weak
-proposals before they reach a Council vote, rather than the Council rejecting most of what it sees.
+Draft (51) or Deferred (32); a 26.6 % rejection rate among decided PEPs is one possible sign that the editor/sponsor gate
+described in Part 1 (finding a sponsor, editor review before a submission is even considered)
+filters out weak proposals before they reach a Council vote — but this is a hypothesis, not a
+finding: nothing in Part 2 counts how many ideas never find a sponsor or are rejected informally
+before becoming a numbered PEP, so the data cannot actually confirm or rule this out.
+
+Where exactly the process is slow is only partly visible in the data: Part 2 measures the total
+time from a PEP's first commit to its recorded decision, not the duration of each stage inside that
+window (finding a sponsor, reaching consensus, waiting for a Council decision, completing the
+implementation). The PEP 701 trace suggests consensus-building was the largest piece — about four
+months of public discussion before the Council decided — but one example is not a measurement of
+where the process is generally slowest.
 
 The 2019 governance change (Part 1's Steering Council, created by PEP 8016, cited in Part 2)
 coincides with two measurable shifts: new authors per year rose from 12.3 to 19.6, and the
@@ -254,10 +296,7 @@ as PEP 13 describes. This is a correlation around one date, not proof of causati
 the Python community (growth of the user base, the forum move to Discourse) happened around the
 same time and are not ruled out.
 
-The PEP 701 trace in Part 3 is a concrete instance of what Parts 1 and 2 describe abstractly: an
-idea from core developers, public discussion with outside tool maintainers, a Council decision
-with the author recusing himself (exactly the conflict-of-interest handling implied by PEP 1's
-"PEP Review & Resolution" rules), and an implementation merged by the core team before release —
+The PEP 701 trace in Part 3 is a concrete example of what Parts 1 and 2 describe as an abstraction: an idea from core developers, public discussion with outside tool maintainers, a Council decision with the author recusing himself (exactly the conflict-of-interest handling implied by PEP 1's "PEP Review & Resolution" rules), and an implementation merged by the core team before release -
 the same path as the Lifecycle diagram in Part 1, and a Standards Track PEP accepted well within
 the 130-day post-2019 median from Part 2 (Created 15-Nov-2022, Resolution 14-Mar-2023, about 119
 days).
@@ -267,4 +306,4 @@ from a PEP's first Git commit, which is not always when the proposal was actuall
 249 show gaps of years), and the end point is sometimes a bulk cleanup commit rather than the actual
 decision moment. The participation and rejection-rate figures rest on the author-name and status
 cleaning rules in Part 2, which only catch name variants sharing a surname and status spellings
-already seen in this dataset — so some matches may be missed rather than wrongly merged.
+already seen in this dataset — so some matches might be missed rather than wrongly merged.
