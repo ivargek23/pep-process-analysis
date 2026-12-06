@@ -16,7 +16,7 @@ The full project analysis and results can be found in: [report](docs/report.md)
 
 - The snapshot has **748** PEP files; 747 of those were analysed while 1 was excluded because its status is not one of the nine defined in PEP 1 (PEP 401).
 - Of the Standards Track PEPs that were decided or withdrawn, 326 were accepted, 118 were rejected (26.6 % of the decided ones) and 56 were withdrawn, which is counted separately from rejection.
-- Median time from the first commit of a PEP to the commit that records its outcome: 105 days for accepted, 332 for rejected and 617 for withdrawn PEPs. The spread is wide, so the report gives quartiles and explains why these dates are only approximations (for example a bulk commit in 2026 marked many accepted PEPs as Final).
+- Time from a PEP's first commit to the commit recording its outcome, measured before and after the 2019 governance change: median 80 days (accepted), 424 (rejected), 769 (withdrawn) before 2019, versus 130/210/526 after. These dates are approximations — for example a single bulk commit in 2026 marked 11 accepted PEPs as Final at once.
 - 371 distinct author names; 202 of them wrote exactly one PEP, and the ten most frequent authors hold 309 of 1167 author slots.
 - Authors writing their first PEP per year rose from 12.3 on average in 2012 to 2018 to 19.6 in 2019 to 2025, around the change to the Steering Council governance model.
 

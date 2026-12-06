@@ -153,3 +153,27 @@ All PEP links point to the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee
 - [PEP 811](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0811.rst?plain=1)
   - accessed 2026-12-06
   - Spot-check: author name written in two forms
+- [PEP 8016: The Steering Council Model](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-8016.rst?plain=1)
+  - accessed 2026-12-06
+  - Part 2, cites the Created date for the governance proposal that set the 2019 split
+
+## Part 3: Trace one change
+
+- [PEP 701: Syntactic formalization of f-strings](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0701.rst?plain=1)
+  - accessed 2026-12-06
+  - Header fields (Author, Created, Python-Version, Resolution, Discussions-To); the PEP traced in Part 3
+- [Discourse thread, "PEP 701 – Syntactic formalization of f-strings"](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046)
+  - accessed 2026-12-06
+  - Part 3, "Discussion" stage
+- [Steering Council resolution post](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046/119)
+  - accessed 2026-12-06
+  - Part 3, "Decision" stage (Thomas Wouters announcing acceptance on behalf of the Council)
+- [cpython PR #104004](https://github.com/python/cpython/pull/104004)
+  - accessed 2026-12-06
+  - Part 3, "Implementation" stage
+- [What's New In Python 3.12](https://docs.python.org/3/whatsnew/3.12.html)
+  - accessed 2026-12-06
+  - Part 3, "Release" stage
+- [PEP 13: Python Language Governance](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0013.rst)
+  - accessed 2026-12-06
+  - Part 2/4, cited for the 2019 Steering Council governance change (already listed under Part 1, also used here)

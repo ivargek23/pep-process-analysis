@@ -189,21 +189,16 @@ What this number measures: names listed in the `Author` header at the pinned com
 measure who wrote the text, reviewed it or influenced the discussion, and it depends on how well name
 variants were merged (see the cleaning decisions).
 
-54.5 % of authors (202 of 371) wrote exactly one PEP; the top ten hold 26.5 % of all author slots
+54.4 % of authors (202 of 371) wrote exactly one PEP; the top ten hold 26.5 % of all author slots
 (309 of 1167).
 
 ### Change over time
 
-PEPs created per year and the number of authors writing their first PEP in each year are printed by the
-code. Comparing the years 2012 to 2018 with 2019 to 2025, the number of new authors per year rose from
-12.3 to 19.6. 2026 is a partial year and is left out. "New author" means the first PEP in this data, so
-the numbers for the first years of the process (2000 to 2003) are not comparable.
+PEPs created per year and the number of authors writing their first PEP in each year are printed by the code. Comparing the years 2012 to 2018 with 2019 to 2025, the number of new authors per year rose from 12.3 to 19.6. 2026 is a partial year and is left out. "New author" means the first PEP in this data, so the numbers for the first years of the process (2000 to 2003) are not comparable.
 
 This is a correlation around one date, not evidence that a change in the process caused it.
 
-The Steering Council model took over PEP decision-making from the BDFL in 2019; PEP 13 documents
-the council and PEP 8016 (the governance proposal that created it), created 01-Nov-2018 and
-Accepted, is the proposal that was implemented. I use 2019-01-01 as the split.
+The Steering Council model took over PEP decision-making from the BDFL in 2019; PEP 13 documents the council and PEP 8016 (the governance proposal that created it), created 01-Nov-2018 and Accepted, is the proposal that was implemented. I use 2019-01-01 as the split.
 
 ### Spot-check
 
@@ -219,12 +214,56 @@ I compared what the code reported with the files at the pinned commit.
 
 ### The number I trust least
 
-The number I trust least is time to decision. It is measured from a PEP's first commit to the
-commit that changes its `Status` header, but that end point is sometimes a cleanup commit rather
-than the real decision (e.g. the 2026-06-15 bulk commit marking 11 PEPs Final at once), and the
-start point assumes the first commit reflects when the PEP was actually proposed, which PEP 248
-and 249 show is not always true.
+The number I trust least is time to decision. It is measured from a PEP's first commit to the commit that changes its `Status` header, but that end point is pretty often a cleanup commit rather than the real decision (e.g. the 2026-06-15 bulk commit marking 11 PEPs Final at once), and the start point assumes the first commit reflects when the PEP was actually proposed, which PEP 248 and 249 show is not always true.
 
 ## Part 3: Trace one change
 
+**PEP 701 — Syntactic formalization of f-strings** (Standards Track, released in Python 3.12).
+
+| Stage | What happened | Who | Source |
+| --- | --- | --- | --- |
+| Proposal | PEP 701 created, proposing to lift the restrictions on f-string grammar (nested quotes, backslashes, multi-line expressions) by giving them a proper grammar in the PEG parser | Authors: Pablo Galindo Salgado, Batuhan Taskaya, Lysandros Nikolaou, Marta Gómez Macías (all CPython core developers) | [PEP 701, Created 15-Nov-2022](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0701.rst?plain=1) |
+| Discussion | Public discussion thread in the PEPs category, 100+ replies over several months covering grammar edge cases, tokenizer changes, and backward compatibility for tools that parse f-strings | PEP authors, core developers, third-party tool maintainers (e.g. Black, ruff) | [Discourse thread "PEP 701 – Syntactic formalization of f-strings"](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046) |
+| Decision | Steering Council accepted the PEP | Thomas Wouters, posting on behalf of the Steering Council (Pablo Galindo recused as a PEP author) | [Resolution, 14-Mar-2023](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046/119) |
+| Implementation | Reference implementation merged into CPython: new tokenizer/parser support for the relaxed f-string grammar | Core developers (implementation led by the PEP authors) | [cpython PR #104004](https://github.com/python/cpython/pull/104004) |
+| Release | Shipped in Python 3.12, documented in the "What's New" page | Python release managers / docs team | [What's New in Python 3.12 — PEP 701](https://docs.python.org/3/whatsnew/3.12.html) |
+
+This traces the same path as Part 1's stakeholder map: an idea from core developers becomes a PEP,
+is discussed publicly, decided by the Steering Council (the author recusing himself matches the
+"PEP Review & Resolution" rule in Part 1), implemented by the core team, and released — with the
+status changing from Draft to Accepted to Final exactly as described in the Lifecycle table.
+
 ## Part 4: Interpretation
+
+The data in Part 2 confirms the formal process described in Part 1: decisions are concentrated in
+a small group (the Steering Council and PEP-Delegates), and the record shows this is not just
+nominal — most Standards Track PEPs do get resolved, not abandoned. 500 of 589 Standards Track
+PEPs reached a recorded outcome (326 accepted, 118 rejected, 56 withdrawn), leaving only 83 open or
+deferred; a 26.6 % rejection rate among decided PEPs suggests the editor/sponsor gate described in
+Part 1 (finding a sponsor, editor review before a submission is even considered) filters out weak
+proposals before they reach a Council vote, rather than the Council rejecting most of what it sees.
+
+The 2019 governance change (Part 1's Steering Council, created by PEP 8016, cited in Part 2)
+coincides with two measurable shifts: new authors per year rose from 12.3 to 19.6, and the
+rejection rate among decided PEPs fell from 30.6 % to 19.9 %, while the median time to an accepted
+decision roughly doubled (80 to 130 days). Taken together this reads as a process that opened up to
+more participants and became slower but less likely to end in outright rejection — consistent with
+a move from one BDFL's judgment to a five-person Council that discusses and documents its reasoning,
+as PEP 13 describes. This is a correlation around one date, not proof of causation; other changes in
+the Python community (growth of the user base, the forum move to Discourse) happened around the
+same time and are not ruled out.
+
+The PEP 701 trace in Part 3 is a concrete instance of what Parts 1 and 2 describe abstractly: an
+idea from core developers, public discussion with outside tool maintainers, a Council decision
+with the author recusing himself (exactly the conflict-of-interest handling implied by PEP 1's
+"PEP Review & Resolution" rules), and an implementation merged by the core team before release —
+the same path as the Lifecycle diagram in Part 1, and a Standards Track PEP accepted well within
+the 130-day post-2019 median from Part 2 (Created 15-Nov-2022, Resolution 14-Mar-2023, about 119
+days).
+
+The weakest link in this interpretation is the one flagged in Part 2: time to decision is measured
+from a PEP's first Git commit, which is not always when the proposal was actually made (PEP 248 and
+249 show gaps of years), and the end point is sometimes a bulk cleanup commit rather than the actual
+decision moment. The participation and rejection-rate figures rest on the author-name and status
+cleaning rules in Part 2, which only catch name variants sharing a surname and status spellings
+already seen in this dataset — so some matches may be missed rather than wrongly merged.
