@@ -2,6 +2,7 @@ package hr.algebra.utils;
 
 import static hr.algebra.utils.FieldParsers.parseDate;
 
+import hr.algebra.data.AuthorNames;
 import hr.algebra.data.CleaningLog;
 import hr.algebra.data.Pep;
 import hr.algebra.data.Resolution;
@@ -18,8 +19,8 @@ import java.util.Set;
 public final class PepMapper {
 
   private static final Set<Status> DECIDED =
-    EnumSet.of(
-      Status.ACCEPTED, Status.PROVISIONAL, Status.FINAL, Status.REJECTED, Status.SUPERSEDED);
+      EnumSet.of(
+          Status.ACCEPTED, Status.PROVISIONAL, Status.FINAL, Status.REJECTED, Status.SUPERSEDED);
 
   private PepMapper() {}
 
@@ -49,10 +50,8 @@ public final class PepMapper {
     Optional<LocalDate> created = parseDate(rawCreated);
     if (created.isEmpty()) {
       log.recordLog(
-        rawCreated == null
-          ? "Created header missing"
-          : "Created not in dd-mmm-yyyy format",
-        number);
+          rawCreated == null ? "Created header missing" : "Created not in dd-mmm-yyyy format",
+          number);
     }
 
     String rawResolution = fields.get("Resolution");
@@ -61,28 +60,43 @@ public final class PepMapper {
       logResolution(rawResolution, resolution, status.get(), number, log);
     }
 
+    List<String> authors =
+        FieldParsers.authors(fields.get("Author")).stream()
+            .map(name -> {
+              String canonical = AuthorNames.ALIASES.getOrDefault(name, name);
+              if (!canonical.equals(name)) {
+                log.recordLog("Author name variant merged: " + name + " -> " + canonical, number);
+              }
+              return canonical;
+            })
+            .distinct()
+            .toList();
+    if (authors.isEmpty()) {
+      log.recordLog("Author header missing or empty", number);
+    }
+
     return Optional.of(
-      new Pep(
-        number,
-        fields.get("Title"),
-        List.of(),
-        status.get(),
-        type.get(),
-        created,
-        resolution,
-        Optional.empty(),
-        Optional.empty(),
-        Optional.empty()));
+        new Pep(
+            number,
+            fields.get("Title"),
+            authors,
+            status.get(),
+            type.get(),
+            created,
+            resolution,
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty()));
   }
 
   private static void logResolution(
-    String raw, Optional<Resolution> resolution, Status status, int number, CleaningLog log) {
+      String raw, Optional<Resolution> resolution, Status status, int number, CleaningLog log) {
     if (raw == null) {
       log.recordLog(
-        DECIDED.contains(status)
-          ? "Decided Standards Track PEP without Resolution header"
-          : "Undecided Standards Track PEP without Resolution header (expected)",
-        number);
+          DECIDED.contains(status)
+              ? "Decided Standards Track PEP without Resolution header"
+              : "Undecided Standards Track PEP without Resolution header (expected)",
+          number);
     } else if (resolution.isEmpty()) {
       log.recordLog("Resolution header in an unrecognised format", number);
     } else if (resolution.get().date().isEmpty()) {
