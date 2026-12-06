@@ -225,7 +225,7 @@ The number I trust least is time to decision. It is measured from a PEP's first 
 | Proposal | PEP 701 created, proposing to lift the restrictions on f-string grammar (nested quotes, backslashes, multi-line expressions) by giving them a proper grammar in the PEG parser | Authors: Pablo Galindo Salgado, Batuhan Taskaya, Lysandros Nikolaou, Marta Gómez Macías (all CPython core developers) | [PEP 701, Created 15-Nov-2022](https://github.com/python/peps/blob/d929e607cdfded60672595f809b2ad377ab9ee26/peps/pep-0701.rst?plain=1) |
 | Discussion | Public discussion thread in the PEPs category, 100+ replies over several months covering grammar edge cases, tokenizer changes, and backward compatibility for tools that parse f-strings | PEP authors, core developers, third-party tool maintainers (e.g. Black, ruff) | [Discourse thread "PEP 701 – Syntactic formalization of f-strings"](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046) |
 | Decision | Steering Council accepted the PEP | Thomas Wouters, posting on behalf of the Steering Council (Pablo Galindo recused as a PEP author) | [Resolution, 14-Mar-2023](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046/119) |
-| Implementation | Reference implementation merged into CPython: new tokenizer/parser support for the relaxed f-string grammar | Core developers (implementation led by the PEP authors) | [cpython PR #104004](https://github.com/python/cpython/pull/104004) |
+| Implementation | Reference implementation merged into CPython: new tokenizer/parser support for the relaxed f-string grammar, tracked in a dedicated issue with a dozen follow-up PRs | Core developers (implementation led by the PEP authors) | [cpython PR #102855, "Initial implementation of PEP 701"](https://github.com/python/cpython/pull/102855), [tracking issue gh-102856](https://github.com/python/cpython/issues/102856) |
 | Release | Shipped in Python 3.12, documented in the "What's New" page | Python release managers / docs team | [What's New in Python 3.12 — PEP 701](https://docs.python.org/3/whatsnew/3.12.html) |
 
 This traces the same path as Part 1's stakeholder map: an idea from core developers becomes a PEP,
@@ -238,9 +238,10 @@ status changing from Draft to Accepted to Final exactly as described in the Life
 The data in Part 2 confirms the formal process described in Part 1: decisions are concentrated in
 a small group (the Steering Council and PEP-Delegates), and the record shows this is not just
 nominal — most Standards Track PEPs do get resolved, not abandoned. 500 of 589 Standards Track
-PEPs reached a recorded outcome (326 accepted, 118 rejected, 56 withdrawn), leaving only 83 open or
-deferred; a 26.6 % rejection rate among decided PEPs suggests the editor/sponsor gate described in
-Part 1 (finding a sponsor, editor review before a submission is even considered) filters out weak
+PEPs reached a recorded outcome (326 accepted, 118 rejected, 56 withdrawn). A further 6 Superseded
+PEPs have no outcome recorded in the Git history (see Part 2) and are excluded, leaving 83 still
+Draft (51) or Deferred (32); a 26.6 % rejection rate among decided PEPs suggests the editor/sponsor
+gate described in Part 1 (finding a sponsor, editor review before a submission is even considered) filters out weak
 proposals before they reach a Council vote, rather than the Council rejecting most of what it sees.
 
 The 2019 governance change (Part 1's Steering Council, created by PEP 8016, cited in Part 2)

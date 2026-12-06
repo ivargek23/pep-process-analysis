@@ -168,9 +168,12 @@ All PEP links point to the pinned commit `d929e607cdfded60672595f809b2ad377ab9ee
 - [Steering Council resolution post](https://discuss.python.org/t/pep-701-syntactic-formalization-of-f-strings/22046/119)
   - accessed 2026-12-06
   - Part 3, "Decision" stage (Thomas Wouters announcing acceptance on behalf of the Council)
-- [cpython PR #104004](https://github.com/python/cpython/pull/104004)
+- [cpython PR #102855, "Initial implementation of PEP 701"](https://github.com/python/cpython/pull/102855)
   - accessed 2026-12-06
   - Part 3, "Implementation" stage
+- [cpython tracking issue gh-102856](https://github.com/python/cpython/issues/102856)
+  - accessed 2026-12-06
+  - Part 3, "Implementation" stage — lists the dozen follow-up PRs that completed the implementation
 - [What's New In Python 3.12](https://docs.python.org/3/whatsnew/3.12.html)
   - accessed 2026-12-06
   - Part 3, "Release" stage
